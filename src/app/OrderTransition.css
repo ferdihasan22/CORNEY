@@ -1,0 +1,82 @@
+.order-curtain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: white;
+  touch-action: none;
+}
+
+.order-curtain::backdrop { background: transparent; }
+.order-curtain[open] { display: grid; place-items: center; }
+
+.order-curtain::before,
+.order-curtain::after {
+  content: '';
+  position: absolute;
+  inset: -12% -20%;
+  border-radius: 50% / 9%;
+  background: #ffca31;
+  animation: curtain-up 330ms cubic-bezier(.65, 0, .25, 1) both;
+}
+
+.order-curtain::after {
+  background: radial-gradient(ellipse at 50% 43%, #ec3426, #c60c16 65%, #ae0712);
+  animation-delay: 60ms;
+}
+
+.order-curtain-message {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  text-shadow: 0 3px #a00c17;
+  animation: curtain-greeting 360ms 220ms cubic-bezier(.18,.8,.3,1.3) both;
+}
+
+.order-pin { animation: curtain-bounce 850ms 550ms ease-in-out infinite; }
+
+.order-curtain[data-phase="reveal"]::before,
+.order-curtain[data-phase="reveal"]::after {
+  animation-name: curtain-away;
+  animation-timing-function: cubic-bezier(.6,0,.28,1);
+}
+
+.order-curtain[data-phase="reveal"]::before { animation-delay: 70ms; }
+.order-curtain[data-phase="reveal"]::after { animation-delay: 10ms; }
+.order-curtain[data-phase="reveal"] .order-curtain-message {
+  animation: curtain-goodbye 210ms ease-in both;
+}
+
+@keyframes curtain-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes curtain-away {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+@keyframes curtain-greeting {
+  from { opacity: 0; transform: translateY(32px) scale(.78); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes curtain-bounce {
+  50% { transform: translateY(-6px); }
+}
+@keyframes curtain-goodbye {
+  to { opacity: 0; transform: translateY(-42px) scale(.92); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .order-curtain *, .order-curtain::before, .order-curtain::after { animation: none !important; }
+}

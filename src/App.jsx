@@ -36,6 +36,7 @@ const OwnerBanners = lazy(() => import('./ops/owner/OwnerBanners.jsx'))
 const OwnerLandingCards = lazy(() => import('./ops/owner/OwnerLandingCards.jsx'))
 const OwnerSauces = lazy(() => import('./ops/owner/OwnerSauces.jsx'))
 const CustomerLanding = lazy(() => import('./app/CustomerLanding.jsx'))
+const OrderTransition = lazy(() => import('./app/OrderTransition.jsx'))
 const CustomerInstall = lazy(() => import('./app/CustomerInstall.jsx'))
 const CustomerChooseBranch = lazy(() => import('./app/CustomerChooseBranch.jsx'))
 const CustomerCatalog = lazy(() => import('./app/CustomerCatalog.jsx'))
@@ -241,9 +242,11 @@ export default function App() {
       <Route path="/ops/owner/promo" element={<OwnerPromos />} />
       <Route path="/ops/owner/banner" element={<OwnerBanners />} />
       <Route path="/ops/owner/landing" element={<OwnerLandingCards />} />
-      <Route path="/app" element={<CustomerLanding />} />
+      <Route element={<OrderTransition fallback={<Splash />} />}>
+        <Route path="/app" element={<CustomerLanding />} />
+        <Route path="/app/cabang" element={<CustomerChooseBranch />} />
+      </Route>
       <Route path="/install" element={<CustomerInstall />} />
-      <Route path="/app/cabang" element={<CustomerChooseBranch />} />
       <Route path="/app/katalog/:branchId" element={<CustomerCatalog />} />
       <Route path="/app/produk/:branchId/:menuId" element={<CustomerProductDetail />} />
       <Route path="/app/struk/:saleId" element={<CustomerReceipt />} />
