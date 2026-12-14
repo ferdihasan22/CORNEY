@@ -4,6 +4,7 @@ import { MENUS } from '../data/menu.js'
 import { useMaster } from '../store/useMaster.js'
 import { useAppConfig } from '../store/useAppConfig.js'
 import InstallPrompt from '../components/InstallPrompt.jsx'
+import './CustomerLanding.css'
 
 // 1C.1 — CORNEY App Customer · Landing (PRD §4). Linktree-style: one hero +
 // cara pesan. "Order Sekarang" → pilih cabang → katalog. Tombol "Instal Aplikasi"
@@ -105,9 +106,14 @@ export default function CustomerLanding() {
           <h2 className="font-headline-lg text-headline-lg text-on-surface text-center mb-8">Mau pesan lewat mana?</h2>
 
           <div className="flex flex-col gap-4 w-full max-w-sm mx-auto">
-            <button onClick={() => navigate('/app/cabang')} className="relative overflow-hidden w-full bg-primary text-on-primary rounded-[16px] p-4 flex flex-col items-center justify-center gap-1 shadow-lg shadow-primary/30 active:scale-[0.98] transition-all min-h-[72px]">
-              <span className="absolute top-1.5 right-1.5 bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full">Klik ini</span>
-              <span className="flex items-center gap-2"><span className="text-[20px] font-extrabold uppercase tracking-wide">Order Sekarang</span><Icon name="arrow_forward" className="text-[24px]" /></span>
+            <button onClick={() => navigate('/app/cabang')} className="corney-order relative w-full mb-2 px-3 py-4 flex flex-col items-center justify-center gap-1 text-white">
+              <span className="absolute -top-3 right-2 rotate-6 bg-secondary-container text-[#451313] text-[11px] font-extrabold px-2 py-0.5 rounded-full border-2 border-[#451313] shadow-[0_2px_0_#451313]">Klik ini</span>
+              <span className="flex items-center gap-2">
+                <span className="corney-order-title font-extrabold uppercase">Order Sekarang</span>
+                <svg aria-hidden="true" width="29" height="26" viewBox="0 0 30 26">
+                  <path d="M2 8.5h12V2l14 11-14 11v-6.5H2Z" fill="#ffcf36" stroke="#451313" strokeWidth="2.5" strokeLinejoin="round" />
+                </svg>
+              </span>
               <span className="text-xs text-on-primary/90 text-center leading-snug">Bisa pesan sekarang, ambil nanti · hemat &amp; cepat pakai MAXIM</span>
             </button>
 
