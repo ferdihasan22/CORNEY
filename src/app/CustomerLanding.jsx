@@ -174,7 +174,7 @@ export default function CustomerLanding() {
           <h2 className="font-headline-lg text-headline-lg text-on-surface text-center mb-8">Mau pesan lewat mana?</h2>
 
           <div ref={actionsRef} className="flex flex-col gap-4 w-full max-w-sm mx-auto">
-            <button onClick={startOrder} className="corney-action corney-order flex-col gap-2 px-1.5 pt-3 pb-1.5 text-white">
+            <button onClick={() => startOrder()} className="corney-action corney-order flex-col gap-2 px-1.5 pt-3 pb-1.5 text-white">
               <span className="absolute -top-4 right-2 rotate-3 rounded-full border-2 border-white bg-secondary-container px-2.5 py-0.5 text-[11px] font-extrabold text-[#612600] shadow-sm">Klik di sini</span>
               <span className="flex items-center gap-2">
                 <span className="text-[clamp(18px,5.6vw,22px)] leading-tight font-extrabold">Order Sekarang</span>

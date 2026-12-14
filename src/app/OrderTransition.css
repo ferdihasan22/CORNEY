@@ -41,11 +41,33 @@
   font-size: clamp(22px, 6vw, 30px);
   font-weight: 800;
   letter-spacing: -.035em;
-  text-shadow: 0 3px #a00c17;
-  animation: curtain-greeting 360ms 220ms cubic-bezier(.18,.8,.3,1.3) both;
+  animation: curtain-greeting 340ms 230ms cubic-bezier(.2,.7,.25,1) both;
 }
 
-.order-pin { animation: curtain-bounce 850ms 550ms ease-in-out infinite; }
+.order-curtain-message svg {
+  width: min(clamp(164px, 46vw, 216px), 50vh);
+  height: auto;
+}
+
+.order-pin-center {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pinpoint 340ms 360ms ease-out both;
+}
+
+.menu-sauce {
+  stroke-dasharray: 1;
+  animation: menu-drizzle 430ms 320ms ease-in-out both;
+}
+
+@keyframes pinpoint {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+@keyframes menu-drizzle {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
 
 .order-curtain[data-phase="reveal"]::before,
 .order-curtain[data-phase="reveal"]::after {
@@ -68,11 +90,8 @@
   to { transform: translateY(-100%); }
 }
 @keyframes curtain-greeting {
-  from { opacity: 0; transform: translateY(32px) scale(.78); }
+  from { opacity: 0; transform: translateY(16px) scale(.94); }
   to { opacity: 1; transform: none; }
-}
-@keyframes curtain-bounce {
-  50% { transform: translateY(-6px); }
 }
 @keyframes curtain-goodbye {
   to { opacity: 0; transform: translateY(-42px) scale(.92); }

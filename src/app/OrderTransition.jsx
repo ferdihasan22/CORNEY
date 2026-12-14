@@ -2,16 +2,37 @@ import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import './OrderTransition.css'
 
+function BranchIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 128 128">
+      <path fill="#ffcf38" d="M64 4a45 45 0 0 0-45 45c0 28 27 58 41 72a6 6 0 0 0 8 0c14-14 41-44 41-72A45 45 0 0 0 64 4Z" />
+      <circle className="order-pin-center" cx="64" cy="49" r="19" fill="#fff9eb" />
+    </svg>
+  )
+}
+
+function MenuIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 128 128">
+      <g transform="rotate(36 64 64)">
+        <rect x="58" y="78" width="12" height="54" rx="6" fill="#fff9eb" />
+        <rect x="32" y="-3" width="64" height="102" rx="32" fill="#ffcf38" />
+        <path className="menu-sauce" pathLength="1" d="M50 23C61 16 99 26 74 34L53 41C32 48 96 48 75 56L54 63C29 71 67 81 78 74" fill="none" stroke="#fff9eb" strokeWidth="7" strokeLinecap="round" />
+      </g>
+    </svg>
+  )
+}
+
 // This effect runs only when the lazy route inside Suspense has committed.
-function OrderPage({ startOrder, onReady }) {
+function OrderPage({ startOrder, onReady, destination }) {
   const { pathname } = useLocation()
   useLayoutEffect(() => {
-    if (pathname === '/app/cabang') {
+    if (pathname === destination || (pathname === '/app/cabang' && !destination)) {
       window.scrollTo({ top: 0, behavior: 'instant' })
       onReady(true)
     }
     return () => onReady(false)
-  }, [pathname, onReady])
+  }, [pathname, destination, onReady])
   return <Outlet context={startOrder} />
 }
 
@@ -19,13 +40,18 @@ export default function OrderTransition({ fallback }) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [phase, setPhase] = useState(null)
+  const [destination, setDestination] = useState(null)
+  const toMenu = destination?.startsWith('/app/katalog/')
+  const message = toMenu ? 'Pilih menu favoritmu!' : 'Yuk, pilih cabang!'
   const [ready, setReady] = useState(false)
   const dialog = useRef(null)
 
-  const startOrder = () => {
+  const startOrder = (branchId) => {
     if (phase) return
+    const target = branchId == null ? '/app/cabang' : `/app/katalog/${branchId}`
+    setDestination(target)
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      navigate('/app/cabang')
+      navigate(target)
       return
     }
     setPhase('cover')
@@ -50,9 +76,9 @@ export default function OrderTransition({ fallback }) {
     if (phase === 'cover') {
       timer = setTimeout(() => {
         setPhase('hold')
-        navigate('/app/cabang')
+        navigate(destination)
       }, 400)
-    } else if (pathname !== '/app/cabang') {
+    } else if (pathname !== destination) {
       setPhase(null)
     } else if (phase === 'reveal') {
       timer = setTimeout(() => setPhase(null), 420)
@@ -63,27 +89,18 @@ export default function OrderTransition({ fallback }) {
       timer = setTimeout(() => setPhase(null), 5000)
     }
     return () => clearTimeout(timer)
-  }, [phase, pathname, ready, navigate])
+  }, [phase, pathname, ready, navigate, destination])
 
   return (
     <>
       <Suspense fallback={fallback}>
-        <OrderPage startOrder={startOrder} onReady={setReady} />
+        <OrderPage startOrder={startOrder} onReady={setReady} destination={destination} />
       </Suspense>
       {active && (
-        <dialog ref={dialog} className="order-curtain" data-phase={phase} aria-label="Yuk, pilih cabang!" onCancel={() => setPhase(null)}>
+        <dialog ref={dialog} className="order-curtain" data-phase={phase} aria-label={message} onCancel={() => setPhase(null)}>
           <div className="order-curtain-message">
-            <svg aria-hidden="true" viewBox="0 0 116 112" width="116" height="112">
-              <ellipse cx="58" cy="100" rx="25" ry="5" fill="#900c16" />
-              <g className="order-pin">
-                <path d="M58 95C49 86 22 60 22 42a36 36 0 1 1 72 0c0 18-27 44-36 53Z" fill="#ffcb32" stroke="#941617" strokeWidth="4" />
-                <path d="M31 34Q36 16 55 15" fill="none" stroke="#fff3ae" strokeWidth="5" strokeLinecap="round" />
-                <circle cx="58" cy="42" r="23" fill="#fff9e8" />
-                <path d="M49 36v5m18-5v5M51 48q7 9 14 0" fill="none" stroke="#801a13" strokeWidth="4" strokeLinecap="round" />
-              </g>
-              <path fill="#fff4ad" d="M12 12q1 9 10 10-9 1-10 10Q11 23 2 22q9-1 10-10M99 55q1 13 14 14-13 1-14 14-1-13-14-14 13-1 14-14" />
-            </svg>
-            <p>Yuk, pilih cabang!</p>
+            {toMenu ? <MenuIcon /> : <BranchIcon />}
+            <p>{message}</p>
           </div>
         </dialog>
       )}

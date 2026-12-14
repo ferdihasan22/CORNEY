@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useOutletContext } from 'react-router-dom'
 import { BRANCHES } from '../data/menu.js'
 import { useDay } from '../store/useDay.js'
 import { PHASE } from '../store/day.js'
@@ -38,6 +38,7 @@ const GEO_FLAG = 'corney_geo_ok'
 
 export default function CustomerChooseBranch() {
   const navigate = useNavigate()
+  const startOrder = useOutletContext()
   const day = useDay()
   useMaster() // re-render saat Owner tambah/edit/nonaktifkan cabang (sumber tunggal)
   const status = useBranchStatus() // status buka cabang dari SERVER (lintas perangkat)
@@ -174,7 +175,7 @@ export default function CustomerChooseBranch() {
             return (
               <button
                 key={b.id}
-                onClick={() => open && navigate(`/app/katalog/${b.id}`)}
+                onClick={() => open && startOrder(b.id)}
                 disabled={!open}
                 className={`group relative w-full rounded-2xl overflow-hidden text-left transition-all ${open ? 'bg-white shadow-[0_6px_22px_rgba(26,26,26,0.10)] active:scale-[.98] hover:-translate-y-0.5' : 'bg-surface-container-high opacity-80 cursor-not-allowed'} ${isNear ? 'ring-2 ring-primary' : 'ring-1 ring-outline-variant/60'}`}
               >

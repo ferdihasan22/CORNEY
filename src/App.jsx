@@ -245,9 +245,9 @@ export default function App() {
       <Route element={<OrderTransition fallback={<Splash />} />}>
         <Route path="/app" element={<CustomerLanding />} />
         <Route path="/app/cabang" element={<CustomerChooseBranch />} />
+        <Route path="/app/katalog/:branchId" element={<CustomerCatalog />} />
       </Route>
       <Route path="/install" element={<CustomerInstall />} />
-      <Route path="/app/katalog/:branchId" element={<CustomerCatalog />} />
       <Route path="/app/produk/:branchId/:menuId" element={<CustomerProductDetail />} />
       <Route path="/app/struk/:saleId" element={<CustomerReceipt />} />
       <Route path="/app/struk" element={<CustomerReceipt />} />
